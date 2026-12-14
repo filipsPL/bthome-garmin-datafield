@@ -1,0 +1,42 @@
+<?xml version="1.0"?>
+<resources>
+  <strings>
+    <string id="AppName">Mi Thermometer</string>
+    <string id="SensorCountTitle">Number of sensors</string>
+    <string id="Count1">1</string>
+    <string id="Count2">2</string>
+    <string id="Count3">3</string>
+    <string id="Sensor1Group">Sensor 1</string>
+    <string id="Sensor2Group">Sensor 2</string>
+    <string id="Sensor3Group">Sensor 3</string>
+    <string id="SensorGroupDesc">Pick a sensor by MAC, and choose what to record from it.</string>
+    <string id="MacTitle">MAC address (optional)</string>
+    <string id="RecordTitle">Record to activity</string>
+    <string id="Rec0">Temperature</string>
+    <string id="Rec1">Temperature, humidity</string>
+    <string id="Rec2">Temperature, pressure</string>
+    <string id="Rec3">Temperature, humidity, pressure</string>
+    <string id="WatchGroup">Watch sensors</string>
+    <string id="WatchGroupDesc">Extra data from the watch itself.</string>
+    <string id="Temp1Label">S1 Temperature</string>
+    <string id="Hum1Label">S1 Humidity</string>
+    <string id="Batt1Label">S1 Battery</string>
+    <string id="Temp2Label">S2 Temperature</string>
+    <string id="Hum2Label">S2 Humidity</string>
+    <string id="Batt2Label">S2 Battery</string>
+    <string id="Temp3Label">S3 Temperature</string>
+    <string id="Hum3Label">S3 Humidity</string>
+    <string id="Batt3Label">S3 Battery</string>
+    <string id="UnitC">°C</string>
+    <string id="UnitPct">%</string>
+    <string id="RecordGpsAltTitle">Record GPS altitude</string>
+    <string id="RecordPressureTitle">Record barometric pressure</string>
+    <string id="GpsAltLabel">GPS Altitude</string>
+    <string id="PressureLabel">Watch Pressure</string>
+    <string id="UnitM">m</string>
+    <string id="UnitHPa">hPa</string>
+    <string id="Press1Label">S1 Pressure</string>
+    <string id="Press2Label">S2 Pressure</string>
+    <string id="Press3Label">S3 Pressure</string>
+  </strings>
+</resources>

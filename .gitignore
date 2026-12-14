@@ -1,0 +1,5 @@
+bin/
+*.prg
+*.iq
+*.der
+developer_key*

@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<fitContributions>
+  <fitField id="0" displayInChart="true" sortOrder="0" precision="1" chartTitle="@Strings.Temp1Label" dataLabel="@Strings.Temp1Label" unitLabel="@Strings.UnitC" fillColor="#FF6600"/>
+  <fitField id="1" displayInChart="true" sortOrder="1" precision="0" chartTitle="@Strings.Hum1Label" dataLabel="@Strings.Hum1Label" unitLabel="@Strings.UnitPct" fillColor="#0066FF"/>
+  <fitField id="2" displayInActivitySummary="true" sortOrder="2" precision="0" dataLabel="@Strings.Batt1Label" unitLabel="@Strings.UnitPct"/>
+  <fitField id="3" displayInChart="true" sortOrder="3" precision="1" chartTitle="@Strings.Temp2Label" dataLabel="@Strings.Temp2Label" unitLabel="@Strings.UnitC" fillColor="#CC0000"/>
+  <fitField id="4" displayInChart="true" sortOrder="4" precision="0" chartTitle="@Strings.Hum2Label" dataLabel="@Strings.Hum2Label" unitLabel="@Strings.UnitPct" fillColor="#00AACC"/>
+  <fitField id="5" displayInActivitySummary="true" sortOrder="5" precision="0" dataLabel="@Strings.Batt2Label" unitLabel="@Strings.UnitPct"/>
+  <fitField id="6" displayInChart="true" sortOrder="6" precision="1" chartTitle="@Strings.Temp3Label" dataLabel="@Strings.Temp3Label" unitLabel="@Strings.UnitC" fillColor="#FFAA00"/>
+  <fitField id="7" displayInChart="true" sortOrder="7" precision="0" chartTitle="@Strings.Hum3Label" dataLabel="@Strings.Hum3Label" unitLabel="@Strings.UnitPct" fillColor="#6633CC"/>
+  <fitField id="8" displayInActivitySummary="true" sortOrder="8" precision="0" dataLabel="@Strings.Batt3Label" unitLabel="@Strings.UnitPct"/>
+  <fitField id="9" displayInChart="true" sortOrder="9" precision="0" chartTitle="@Strings.GpsAltLabel" dataLabel="@Strings.GpsAltLabel" unitLabel="@Strings.UnitM" fillColor="#669933"/>
+  <fitField id="10" displayInChart="true" sortOrder="10" precision="1" chartTitle="@Strings.PressureLabel" dataLabel="@Strings.PressureLabel" unitLabel="@Strings.UnitHPa" fillColor="#996633"/>
+  <fitField id="11" displayInChart="true" sortOrder="11" precision="1" chartTitle="@Strings.Press1Label" dataLabel="@Strings.Press1Label" unitLabel="@Strings.UnitHPa" fillColor="#666699"/>
+  <fitField id="12" displayInChart="true" sortOrder="12" precision="1" chartTitle="@Strings.Press2Label" dataLabel="@Strings.Press2Label" unitLabel="@Strings.UnitHPa" fillColor="#339999"/>
+  <fitField id="13" displayInChart="true" sortOrder="13" precision="1" chartTitle="@Strings.Press3Label" dataLabel="@Strings.Press3Label" unitLabel="@Strings.UnitHPa" fillColor="#993366"/>
+</fitContributions>

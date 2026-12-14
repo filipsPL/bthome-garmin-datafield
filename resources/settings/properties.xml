@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<properties>
+  <property id="sensorCount" type="number">1</property>
+  <property id="sensorMac1" type="string"></property>
+  <property id="sensorMac2" type="string"></property>
+  <property id="sensorMac3" type="string"></property>
+  <property id="sensorRecord1" type="number">1</property>
+  <property id="sensorRecord2" type="number">1</property>
+  <property id="sensorRecord3" type="number">1</property>
+  <property id="recordGpsAltitude" type="boolean">false</property>
+  <property id="recordPressure" type="boolean">false</property>
+</properties>

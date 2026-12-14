@@ -1,0 +1,57 @@
+<?xml version="1.0"?>
+<settings>
+  <setting propertyKey="@Properties.sensorCount" title="@Strings.SensorCountTitle">
+    <settingConfig type="list">
+      <listEntry value="1">@Strings.Count1</listEntry>
+      <listEntry value="2">@Strings.Count2</listEntry>
+      <listEntry value="3">@Strings.Count3</listEntry>
+    </settingConfig>
+  </setting>
+  <group id="sensor1" title="@Strings.Sensor1Group" description="@Strings.SensorGroupDesc">
+    <setting propertyKey="@Properties.sensorMac1" title="@Strings.MacTitle">
+      <settingConfig type="alphaNumeric"/>
+    </setting>
+    <setting propertyKey="@Properties.sensorRecord1" title="@Strings.RecordTitle">
+      <settingConfig type="list">
+        <listEntry value="1">@Strings.Rec1</listEntry>
+        <listEntry value="3">@Strings.Rec3</listEntry>
+        <listEntry value="2">@Strings.Rec2</listEntry>
+        <listEntry value="0">@Strings.Rec0</listEntry>
+      </settingConfig>
+    </setting>
+  </group>
+  <group id="sensor2" title="@Strings.Sensor2Group" description="@Strings.SensorGroupDesc">
+    <setting propertyKey="@Properties.sensorMac2" title="@Strings.MacTitle">
+      <settingConfig type="alphaNumeric"/>
+    </setting>
+    <setting propertyKey="@Properties.sensorRecord2" title="@Strings.RecordTitle">
+      <settingConfig type="list">
+        <listEntry value="1">@Strings.Rec1</listEntry>
+        <listEntry value="3">@Strings.Rec3</listEntry>
+        <listEntry value="2">@Strings.Rec2</listEntry>
+        <listEntry value="0">@Strings.Rec0</listEntry>
+      </settingConfig>
+    </setting>
+  </group>
+  <group id="sensor3" title="@Strings.Sensor3Group" description="@Strings.SensorGroupDesc">
+    <setting propertyKey="@Properties.sensorMac3" title="@Strings.MacTitle">
+      <settingConfig type="alphaNumeric"/>
+    </setting>
+    <setting propertyKey="@Properties.sensorRecord3" title="@Strings.RecordTitle">
+      <settingConfig type="list">
+        <listEntry value="1">@Strings.Rec1</listEntry>
+        <listEntry value="3">@Strings.Rec3</listEntry>
+        <listEntry value="2">@Strings.Rec2</listEntry>
+        <listEntry value="0">@Strings.Rec0</listEntry>
+      </settingConfig>
+    </setting>
+  </group>
+  <group id="watch" title="@Strings.WatchGroup" description="@Strings.WatchGroupDesc">
+    <setting propertyKey="@Properties.recordGpsAltitude" title="@Strings.RecordGpsAltTitle">
+      <settingConfig type="boolean"/>
+    </setting>
+    <setting propertyKey="@Properties.recordPressure" title="@Strings.RecordPressureTitle">
+      <settingConfig type="boolean"/>
+    </setting>
+  </group>
+</settings>
