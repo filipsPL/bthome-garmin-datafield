@@ -11,6 +11,9 @@ class MiTempView extends WatchUi.DataField {
 
     const STALE_MS = 60000;
     const MAX_SENSORS = 3;
+    // Connect IQ gives a data field 32 bytes per record message: 8 floats.
+    const MAX_RECORD_FIELDS = 8;
+    hidden var _recordFields = 0;
 
     hidden var _scanner;
     hidden var _count;
@@ -26,6 +29,13 @@ class MiTempView extends WatchUi.DataField {
     hidden var _fitGpsAlt = null;
     hidden var _fitPressure = null;
 
+    // Altitude from sensor pressure; _altimeter is null when it's off.
+    hidden var _altimeter = null;
+    hidden var _fitAlt = null;
+    hidden var _altSlot = null;   // index of the sensor it follows
+    hidden var _altSeen = null;   // pressureSeen of the last packet used
+    hidden var _start = null;     // StartAltitude; null when that's off
+
     function initialize() {
         DataField.initialize();
 
@@ -39,6 +49,11 @@ class MiTempView extends WatchUi.DataField {
             macs[k] = readString("sensorMac" + (k + 1));
             wantsP[k] = (readNumber("sensorRecord" + (k + 1), REC_HUM) & REC_PRESS) != 0;
         }
+        if (readBool("recordSensorAltitude")) {
+            _altimeter = new SensorAltimeter();
+            if (readBool("startFromWatch")) { _start = new StartAltitude(); }
+            preferPressure(macs, wantsP);
+        }
         _scanner = new SensorScanner(_count, macs, wantsP);
         _scanner.start();
 
@@ -47,27 +62,46 @@ class MiTempView extends WatchUi.DataField {
         for (var k = 0; k < _count; k++) {
             var n = (k + 1).toString();
             var rec = readNumber("sensorRecord" + n, REC_HUM);
-            _fitTemp.add(createField("temperature_" + n, 3 * k, FitContributor.DATA_TYPE_FLOAT,
-                {:mesgType => FitContributor.MESG_TYPE_RECORD, :units => "C"}));
+            _fitTemp.add(recordField("temperature_" + n, 3 * k, "C"));
             _fitHum.add((rec & REC_HUM) == 0 ? null :
-                createField("humidity_" + n, 3 * k + 1, FitContributor.DATA_TYPE_FLOAT,
-                {:mesgType => FitContributor.MESG_TYPE_RECORD, :units => "%"}));
+                recordField("humidity_" + n, 3 * k + 1, "%"));
             _fitBatt.add(createField("battery_" + n, 3 * k + 2, FitContributor.DATA_TYPE_UINT8,
                 {:mesgType => FitContributor.MESG_TYPE_SESSION, :units => "%"}));
             // Sensor pressure (RuuviTag, BTHome): ids 11..13.
             _fitPress.add((rec & REC_PRESS) == 0 ? null :
-                createField("pressure_" + n, 11 + k, FitContributor.DATA_TYPE_FLOAT,
-                {:mesgType => FitContributor.MESG_TYPE_RECORD, :units => "hPa"}));
+                recordField("pressure_" + n, 11 + k, "hPa"));
         }
 
+        if (_altimeter != null) {
+            _fitAlt = recordField("sensor_altitude", 14, "m");
+        }
         // Optional extra channels (ids 9, 10), off by default.
         if (readBool("recordGpsAltitude")) {
-            _fitGpsAlt = createField("gps_altitude", 9, FitContributor.DATA_TYPE_FLOAT,
-                {:mesgType => FitContributor.MESG_TYPE_RECORD, :units => "m"});
+            _fitGpsAlt = recordField("gps_altitude", 9, "m");
         }
         if (readBool("recordPressure")) {
-            _fitPressure = createField("ambient_pressure", 10, FitContributor.DATA_TYPE_FLOAT,
-                {:mesgType => FitContributor.MESG_TYPE_RECORD, :units => "hPa"});
+            _fitPressure = recordField("ambient_pressure", 10, "hPa");
+        }
+    }
+
+    // A float field in the record message, or null if there's no room left.
+    // Going over the limit is a fatal error that can't be caught.
+    hidden function recordField(name, id, units) {
+        if (_recordFields >= MAX_RECORD_FIELDS) { return null; }
+        _recordFields++;
+        return createField(name, id, FitContributor.DATA_TYPE_FLOAT,
+            {:mesgType => FitContributor.MESG_TYPE_RECORD, :units => units});
+    }
+
+    // Altitude needs a pressure sensor: if no slot asks for one, make the
+    // first slot without a MAC prefer it.
+    hidden function preferPressure(macs, wantsP) {
+        if (wantsP.indexOf(true) >= 0) { return; }
+        for (var k = 0; k < _count; k++) {
+            if (macs[k] == null || macs[k].length() == 0) {
+                wantsP[k] = true;
+                return;
+            }
         }
     }
 
@@ -111,6 +145,20 @@ class MiTempView extends WatchUi.DataField {
         return a != null && a < STALE_MS;
     }
 
+    // Resuming from a pause calls onTimerResume, not this; restarting after a
+    // stop does call this, and StartAltitude ignores it. Also called right
+    // away if the field is loaded while the timer runs.
+    function onTimerStart() {
+        if (_start == null) { return; }
+        var info = Activity.getActivityInfo();
+        var elapsed = (info != null && info.elapsedTime != null) ? info.elapsedTime : 0;
+        _start.timerStarted(System.getTimer(), elapsed);
+    }
+
+    function onTimerReset() {
+        if (_start != null) { _start.timerReset(); }
+    }
+
     // Called once a second; values written here go into the FIT record.
     function compute(info) {
         for (var k = 0; k < _count; k++) {
@@ -135,6 +183,36 @@ class MiTempView extends WatchUi.DataField {
         if (_fitPressure != null && info has :ambientPressure && info.ambientPressure != null) {
             _fitPressure.setData(info.ambientPressure / 100.0);
         }
+        if (_altimeter != null) { updateAltitude(info); }
+    }
+
+    // Feeds each new pressure packet to the altimeter. Follows the first
+    // sensor that reports pressure and stays with it.
+    hidden function updateAltitude(info) {
+        for (var k = 0; k < _count && _altSlot == null; k++) {
+            if (_scanner.slots[k].pressureSeen != null) { _altSlot = k; }
+        }
+        if (_altSlot == null) { return; }
+        var s = _scanner.slots[_altSlot];
+        if (s.pressureSeen != _altSeen) { feedAltimeter(s); }
+        if (_start != null && isFresh(s)) {
+            var baro = info has :ambientPressure && info.ambientPressure != null;
+            var a = _start.take(System.getTimer(), info.altitude, baro);
+            if (a != null) { _altimeter.setAltitude(a); }
+        }
+        if (_altimeter.ready && _fitAlt != null) { _fitAlt.setData(_altimeter.altitude); }
+    }
+
+    hidden function feedAltimeter(s) {
+        var dt = (_altSeen == null) ? 0 : (s.pressureSeen - _altSeen) / 1000.0;
+        _altSeen = s.pressureSeen;
+
+        // GPS altitude, not info.altitude: that one comes from the watch's
+        // barometer, whose errors this feature is meant to avoid. Only the
+        // starting altitude may come from the watch.
+        var pos = Position.getInfo();
+        var gps = (pos.accuracy == Position.QUALITY_GOOD) ? pos.altitude : null;
+        _altimeter.update(s.pressure, s.temperature, s.humidity, gps, dt);
     }
 
     // ---- formatting ------------------------------------------------------
@@ -162,6 +240,20 @@ class MiTempView extends WatchUi.DataField {
 
     hidden function pressText(s) {
         return (s.pressure != null) ? s.pressure.format("%.0f") + "hPa" : null;
+    }
+
+    // Altitude for sensor k, null if it isn't the altitude sensor. "~" while
+    // still calibrating, "--" before the first good GPS fix.
+    hidden function altText(k) {
+        if (_altimeter == null || (_altSlot == null ? _count > 1 : _altSlot != k)) {
+            return null;
+        }
+        var feet = System.getDeviceSettings().elevationUnits == System.UNIT_STATUTE;
+        var a = _altimeter.altitude;
+        var unit = feet ? "ft" : "m";
+        if (a == null) { return "--" + unit; }
+        if (feet) { a = a / 0.3048; }
+        return (_altimeter.ready ? "" : "~") + a.format("%.0f") + unit;
     }
 
     hidden function battText(s) {
@@ -207,10 +299,12 @@ class MiTempView extends WatchUi.DataField {
         var tStr = searching ? "Searching" : tempText(s, true);
         var dim = !searching && !isFresh(s);
 
-        // Detail items, most important first: humidity, pressure (if the
+        // Detail items, most important first: altitude (if on), humidity, pressure (if the
         // sensor reports it), battery (RuuviTag only). Dropped from the end
         // until the line fits.
         var items = [searching ? "--" : humText(s)];
+        var alt = altText(0);
+        if (alt != null && !searching) { items = [alt, items[0]]; }
         var p = pressText(s);
         if (p != null) { items.add(p); }
         if (s.kind == :ruuvi) { items.add("B" + battText(s)); }
@@ -274,11 +368,14 @@ class MiTempView extends WatchUi.DataField {
                     texts = [label + "searching", label + "--"];
                 } else {
                     var t = tempText(s, false);
+                    var alt = altText(k);
+                    if (alt != null) { t += "  " + alt; }
                     texts = [
                         label + t + "  " + humText(s) + "  B" + battText(s),
                         label + t + "  " + humText(s),
                         label + t
                     ];
+                    if (alt != null) { texts.add(label + tempText(s, false)); }
                 }
                 var text = null;
                 var font = null;

@@ -14,4 +14,5 @@
   <fitField id="11" displayInChart="true" sortOrder="11" precision="1" chartTitle="@Strings.Press1Label" dataLabel="@Strings.Press1Label" unitLabel="@Strings.UnitHPa" fillColor="#666699"/>
   <fitField id="12" displayInChart="true" sortOrder="12" precision="1" chartTitle="@Strings.Press2Label" dataLabel="@Strings.Press2Label" unitLabel="@Strings.UnitHPa" fillColor="#339999"/>
   <fitField id="13" displayInChart="true" sortOrder="13" precision="1" chartTitle="@Strings.Press3Label" dataLabel="@Strings.Press3Label" unitLabel="@Strings.UnitHPa" fillColor="#993366"/>
+  <fitField id="14" displayInChart="true" sortOrder="14" precision="0" chartTitle="@Strings.SensorAltLabel" dataLabel="@Strings.SensorAltLabel" unitLabel="@Strings.UnitM" fillColor="#336633"/>
 </fitContributions>

@@ -46,6 +46,12 @@
       </settingConfig>
     </setting>
   </group>
+  <setting propertyKey="@Properties.recordSensorAltitude" title="@Strings.RecordSensorAltTitle">
+    <settingConfig type="boolean"/>
+  </setting>
+  <setting propertyKey="@Properties.startFromWatch" title="@Strings.StartFromWatchTitle">
+    <settingConfig type="boolean"/>
+  </setting>
   <group id="watch" title="@Strings.WatchGroup" description="@Strings.WatchGroupDesc">
     <setting propertyKey="@Properties.recordGpsAltitude" title="@Strings.RecordGpsAltTitle">
       <settingConfig type="boolean"/>

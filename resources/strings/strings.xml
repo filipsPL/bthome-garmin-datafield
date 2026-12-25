@@ -38,5 +38,8 @@
     <string id="Press1Label">S1 Pressure</string>
     <string id="Press2Label">S2 Pressure</string>
     <string id="Press3Label">S3 Pressure</string>
+    <string id="RecordSensorAltTitle">Altitude from sensor pressure</string>
+    <string id="StartFromWatchTitle">Start altitude from watch (calibrate it first)</string>
+    <string id="SensorAltLabel">Sensor Altitude</string>
   </strings>
 </resources>

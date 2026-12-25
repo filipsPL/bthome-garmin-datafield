@@ -1,1 +1,4 @@
 project.manifest = manifest.xml
+# Only these folders: the default would also pick up the copy in github/.
+base.sourcePath = source
+base.resourcePath = resources

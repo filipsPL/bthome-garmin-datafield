@@ -20,6 +20,7 @@ class SensorSlot {
     var temperature = null;   // Float, degrees C
     var humidity = null;      // Float, %
     var pressure = null;      // Float, hPa (RuuviTag, BTHome)
+    var pressureSeen = null;  // System.getTimer() of last packet with pressure
     var kind = null;          // :mi (0x181A), :bthome or :ruuvi
     var battery = null;       // Number, %
     var lastSeen = null;      // System.getTimer() of last good packet
@@ -144,7 +145,10 @@ class SensorScanner extends BluetoothLowEnergy.BleDelegate {
         if (reading[:t] != null) { slot.temperature = reading[:t]; }
         if (reading[:h] != null) { slot.humidity = reading[:h]; }
         if (reading[:b] != null) { slot.battery = reading[:b]; }
-        if (reading[:p] != null) { slot.pressure = reading[:p]; }
+        if (reading[:p] != null) {
+            slot.pressure = reading[:p];
+            slot.pressureSeen = System.getTimer();
+        }
         slot.kind = reading[:k];
         if (pMac != null) { slot.mac = pMac; }
         slot.rssi = r.getRssi();

@@ -9,4 +9,6 @@
   <property id="sensorRecord3" type="number">1</property>
   <property id="recordGpsAltitude" type="boolean">false</property>
   <property id="recordPressure" type="boolean">false</property>
+  <property id="recordSensorAltitude" type="boolean">false</property>
+  <property id="startFromWatch" type="boolean">true</property>
 </properties>
