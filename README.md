@@ -5,10 +5,10 @@ A Garmin Connect IQ data field that reads up to three Xiaomi Smart Temperature a
 > [!NOTE]
 > For Xiaomi Thermometers it **will not** work out of the box. First, you need to flash it with a new firmware. But this is *relatively simple* - no need to solder or open the box, 100% computational. See: [pvvx ATC_MiThermometer](https://github.com/pvvx/ATC_MiThermometer). It works with RuuviTag out of the box.
 
-|                                    |                                     |
-| ---------------------------------- | ----------------------------------- |
-| ![foto](obrazki/Imagepipe_166.jpg) | ![foto](obrazki/Imagepipe_165.jpg)  |
-| ![foto](obrazki/plot1.png)         | ![foto](obrazki/plot2.png) |
+|                                    |                                    |
+| ---------------------------------- | ---------------------------------- |
+| ![foto](obrazki/Imagepipe_166.jpg) | ![foto](obrazki/Imagepipe_165.jpg) |
+| ![foto](obrazki/plot1.png)         | ![foto](obrazki/plot2.png)         |
 
 ## Motivation and use cases
 
@@ -23,8 +23,6 @@ A Garmin Connect IQ data field that reads up to three Xiaomi Smart Temperature a
   - barometric pressure from Garmin device (if there is a baro sensor)
   - altitude from the GPS signal
   - accurate altitude calculated based on the pressure from the external sensor (RuuviTag) [see below](#altitude-from-sensor-pressure)
-
-
 
 ## Sensor setup
 
@@ -89,6 +87,23 @@ This will give you the ~accurate altitude based on the external pressure sensor,
 Data from a sample ~10km run, with three intervals, on relativellt flat area (Warsaw DC). The most accurate altitude sensor is the one with stryd (still, it is barometer), next is the RuuviTag. The watch sensors (FR945) are completley off!
 
 ![altitude plot 1](obrazki/altitude1.png)
+
+Errors against the LiDAR terrain model (Polish national 1 m model), same run:
+
+| Method                              | Mean offset | Typical error (SD) | 95 % of the run within | Total ascent |
+| ----------------------------------- | ----------: | -----------------: | ---------------------: | -----------: |
+| LiDAR (reference)                   |           – |                  – |                      – |         50 m |
+| Stryd (barometer in the foot pod) ¹ |      +0.9 m |              1.0 m |                  2.5 m |         46 m |
+| **This data field (RuuviTag)** ²    |      +1.5 m |              2.4 m |                  6.0 m |         52 m |
+| GPS, Polar M400                     |      +4.2 m |              5.9 m |                 14.9 m |         96 m |
+| GPS, Forerunner 945                 |      +1.5 m |              8.2 m |                 20.4 m |        225 m |
+| Forerunner 945 altitude             |      +0.7 m |             12.7 m |                 18.3 m |         77 m |
+| Forerunner 945 barometer ¹          |      −2.3 m |             12.7 m |                 20.5 m |         74 m |
+
+¹ Gives relative height only, so it was set to the LiDAR altitude at the start. The others are as recorded.<br>
+² Recorded with the earlier version, which took its starting level from GPS and not from the watch.
+
+*Mean offset* is how much too high or low the method reads on average, *SD* is how much the error varies around that. Total ascent is calculated from altitude smoothed over 30 s. This is one run, so treat the numbers as an example.
 
 **Before you start, calibrate the watch's altimeter** to the known altitude of the place (see the altimeter section of the watch's manual). The rest is automatic.
 
